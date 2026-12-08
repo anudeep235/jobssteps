@@ -1,0 +1,25 @@
+name: parallel jobs execution
+on: [ push
+jobs:
+  unit-tests:
+     name: unit tests
+     runs-on: ubuntu-latest
+     steps:
+       - run: echo "Running unit test ---"
+       - run: sleep 10
+       - run: echo "Unit test completed"
+  integration-tests:
+    name: Intrgrations
+    needs: unit-test
+    runs-on: ubuntu-lates
+    steps:
+      - run: echo "Running integration test --"
+      - run: sleep 15
+      - run: echo "Integration test completed"
+  linting:
+    name: code linting
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Running linter-"
+      - run: sleep 5
+      - run: echo "Linting completed"
