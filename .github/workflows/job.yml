@@ -1,23 +1,32 @@
-name: Display Directory
-
-on:
-  push:
-    branches:
-      - main
-
-  pull_request:
-    branches:
-      - main
-
-  workflow_dispatch:
-
+name: working Directory and shell
+on: [ push ]
 jobs:
-  show-directory:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: List files in workspace
-        run: ls -la ${{ github.workspace }}
+  directory-demo: 
+       name: working Directory example
+       runs-on: ubuntu-latest
+       steps:
+         - name: checkout code
+           uses: actions/checkout@v4
+         - name: create project structure
+           run: |
+             mkdir -p frontend backend scripts
+             echo "Fronted code" > frontend/index.html
+             echo  "Backend code" > backend/service.js
+             echo "script content " > scripts/deploy.sh
+         - name: work in frontend directory
+           working-directory: ./frontend
+           run: |
+              echo "current Directory: $(pwd)"
+              ls -la
+         - name: work in backend directory
+           working-directory: ./backend
+           run: |
+              echo "current directory: $(pwd)"
+              ls -la
+         - name: custom shell example
+           shell: 
+           run: |
+             echo "using bash shell"
+             if [ [ "hello" == "hello" ] ]
+             echo "Bash conditions works"
+             fi
